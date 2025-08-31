@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 应用容器 */
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f7f8fa;
+}
+
+/* 导航栏 */
+.app-navbar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+/* 内容区域 */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* TabBar */
+.app-tabbar {
+  background: #fff;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+/* 首页样式 */
+.home-page {
+  padding: 16px;
+}
+
+.welcome-card {
+  margin-bottom: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+}
+
+.welcome-text h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 4px 0;
+}
+
+.welcome-text p {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.stat-info h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 4px 0;
+}
+
+.stat-info p {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 16px 0;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  background: #f7f8fa;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.action-item:active {
+  background: #e8eaed;
+  transform: scale(0.95);
+}
+
+.action-item svg {
+  font-size: 24px;
+  color: #5569ff;
+}
+
+.action-item span {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 最近任务 */
+.recent-tasks {
+  border-radius: 12px;
+}
+
+.task-status {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 任务页面 */
+.todo-page {
+  padding: 16px;
+}
+
+.todo-stats {
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.todo-stat {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+}
+
+.todo-list-card {
+  border-radius: 12px;
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.todo-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.checkbox-empty {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+}
+
+.todo-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.status-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.status-completed {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.status-in-progress {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.status-pending {
+  background: #f3e5f5;
+  color: #9c27b0;
+}
+
+.todo-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.todo-completed {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* 个人页面 */
+.profile-page {
+  padding: 16px;
+}
+
+.profile-card {
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px;
+}
+
+.profile-info h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 4px 0;
+}
+
+.profile-info p {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+}
+
+.settings-card {
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.logout-section {
+  margin: 20px 0;
+}
+
+.version-info {
+  text-align: center;
+  padding: 20px;
+}
+
+.version-info p {
+  font-size: 12px;
+  color: #999;
+  margin: 4px 0;
+}
+
+/* Ant Design Mobile 组件覆盖 */
+.adm-card {
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.adm-list-item {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.adm-nav-bar-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.adm-button {
+  border-radius: 8px;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-page > *,
+.todo-page > *,
+.profile-page > * {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 加载组件样式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 12px;
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #999;
+}
+
+/* 错误边界样式 */
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+/* 响应式适配 */
+@media (min-width: 768px) {
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  }
+}
