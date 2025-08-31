@@ -90,27 +90,23 @@ function App() {
   // 页面切换动画变体 - 根据方向动态调整
   const pageVariants = {
     enter: (direction) => ({
-      x: direction > 0 ? 1000 : -1000,
-      opacity: 0,
-      scale: 0.8
+      x: direction > 0 ? 300 : -300,
+      opacity: 0
     }),
     center: {
       x: 0,
-      opacity: 1,
-      scale: 1
+      opacity: 1
     },
     exit: (direction) => ({
-      x: direction < 0 ? 1000 : -1000,
-      opacity: 0,
-      scale: 0.8
+      x: direction < 0 ? 300 : -300,
+      opacity: 0
     })
   }
 
   const pageTransition = {
-    type: "spring",
-    stiffness: 300,
-    damping: 30,
-    mass: 0.5
+    type: "tween",
+    ease: "easeInOut",
+    duration: 0.3
   }
 
   // 滑动手势配置
@@ -193,9 +189,9 @@ function App() {
   }
 
   const renderContent = () => {
-    switch (activeKey) {
-      case "home":
-        return (
+    return (
+      <AnimatePresence mode="wait">
+        {activeKey === "home" && (
           <motion.div 
             key="home"
             className="home-page page-content"
@@ -392,9 +388,9 @@ function App() {
               </Card>
             </motion.div>
           </motion.div>
-        )
+        )}
       
-      case "todo": {
+        {activeKey === "todo" && (() => {
         const completedCount = todos.filter(t => t.status === 'completed').length
         const inProgressCount = todos.filter(t => t.status === 'in-progress').length
         const pendingCount = todos.filter(t => t.status === 'pending').length
@@ -562,11 +558,9 @@ function App() {
               </Card>
             </motion.div>
           </motion.div>
-        )
-      }
+        )})()}
       
-      case "profile":
-        return (
+        {activeKey === "profile" && (
           <motion.div 
             key="profile"
             className="profile-page page-content"
@@ -710,11 +704,9 @@ function App() {
               <p>© 2024 Mobile WebApp</p>
             </motion.div>
           </motion.div>
-        )
-      
-      default:
-        return null
-    }
+        )}
+      </AnimatePresence>
+    )
   }
 
   return (
@@ -741,9 +733,7 @@ function App() {
       </motion.div>
       
       <div className="app-content">
-        <AnimatePresence mode="wait" custom={direction}>
-          {renderContent()}
-        </AnimatePresence>
+        {renderContent()}
       </div>
       
       <motion.div
