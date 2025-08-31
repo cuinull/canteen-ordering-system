@@ -559,10 +559,11 @@ html, body, #root {
   color: white;
 }
 
-/* TabBar动画 */
-.app-tabbar-wrapper {
+/* TabBar样式 */
+.app-tabbar {
   position: relative;
   background: #fff;
+  border-top: 1px solid #eee;
 }
 
 .app-tabbar .adm-tab-bar-item {
@@ -570,19 +571,28 @@ html, body, #root {
 }
 
 .app-tabbar .adm-tab-bar-item-active {
-  background: linear-gradient(180deg, transparent, rgba(85, 105, 255, 0.1));
+  position: relative;
 }
 
-/* Tab指示器 */
-.tab-indicator {
+.app-tabbar .adm-tab-bar-item-active::before {
+  content: '';
   position: absolute;
   top: 0;
-  left: 0;
-  width: 33.33%;
+  left: 20%;
+  right: 20%;
   height: 3px;
   background: linear-gradient(90deg, #667eea, #764ba2);
-  border-radius: 2px;
-  box-shadow: 0 2px 8px rgba(85, 105, 255, 0.4);
+  border-radius: 0 0 2px 2px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* 页面内容动画 */
