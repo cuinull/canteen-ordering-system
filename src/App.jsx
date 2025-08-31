@@ -13,11 +13,13 @@ import {
   HistogramOutline,
   RightOutline
 } from "antd-mobile-icons"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 
 function App() {
   const [activeKey, setActiveKey] = useState("home")
+  const [prevKey, setPrevKey] = useState("home")
+  const [direction, setDirection] = useState(0)
   const [todos, setTodos] = useState([
     { id: 1, title: '完成项目报告', status: 'completed', time: '09:00', date: '今天' },
     { id: 2, title: '团队会议', status: 'pending', time: '14:30', date: '今天' },
@@ -30,18 +32,36 @@ function App() {
       key: "home",
       title: "首页",
       icon: <AppOutline />,
+      index: 0
     },
     {
       key: "todo",
       title: "任务",
       icon: <UnorderedListOutline />,
+      index: 1
     },
     {
       key: "profile",
       title: "我的",
       icon: <UserOutline />,
+      index: 2
     },
   ]
+
+  // 计算页面切换方向
+  useEffect(() => {
+    const currentIndex = tabs.find(t => t.key === activeKey)?.index || 0
+    const prevIndex = tabs.find(t => t.key === prevKey)?.index || 0
+    setDirection(currentIndex > prevIndex ? 1 : -1)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeKey])
+
+  const handleTabChange = (key) => {
+    if (key !== activeKey) {
+      setPrevKey(activeKey)
+      setActiveKey(key)
+    }
+  }
 
   const handleAddTodo = () => {
     Dialog.confirm({
@@ -67,29 +87,36 @@ function App() {
     Toast.show('状态已更新')
   }
 
-  // 页面切换动画变体
+  // 页面切换动画变体 - 根据方向动态调整
   const pageVariants = {
-    initial: { 
-      opacity: 0, 
-      x: activeKey === 'home' ? -20 : activeKey === 'profile' ? 20 : 0,
-      y: activeKey === 'todo' ? 20 : 0
-    },
-    in: { 
-      opacity: 1, 
-      x: 0,
-      y: 0
-    },
-    out: { 
+    enter: (direction) => ({
+      x: direction > 0 ? 1000 : -1000,
       opacity: 0,
-      x: activeKey === 'home' ? 20 : activeKey === 'profile' ? -20 : 0,
-      y: activeKey === 'todo' ? -20 : 0
-    }
+      scale: 0.8
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      scale: 1
+    },
+    exit: (direction) => ({
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0,
+      scale: 0.8
+    })
   }
 
   const pageTransition = {
-    type: "tween",
-    ease: "anticipate",
-    duration: 0.4
+    type: "spring",
+    stiffness: 300,
+    damping: 30,
+    mass: 0.5
+  }
+
+  // 滑动手势配置
+  const swipeConfidenceThreshold = 10000
+  const swipePower = (offset, velocity) => {
+    return Math.abs(offset) * velocity
   }
 
   // 卡片动画变体
@@ -131,7 +158,7 @@ function App() {
   const Counter = ({ value, label }) => {
     const [displayValue, setDisplayValue] = useState(0)
     
-    useState(() => {
+    useEffect(() => {
       let start = 0
       const increment = value / 20
       const timer = setInterval(() => {
@@ -170,12 +197,23 @@ function App() {
       case "home":
         return (
           <motion.div 
-            className="home-page"
-            initial="initial"
-            animate="in"
-            exit="out"
+            key="home"
+            className="home-page page-content"
+            custom={direction}
+            initial="enter"
+            animate="center"
+            exit="exit"
             variants={pageVariants}
             transition={pageTransition}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={(e, { offset, velocity }) => {
+              const swipe = swipePower(offset.x, velocity.x)
+              if (swipe < -swipeConfidenceThreshold) {
+                handleTabChange('todo')
+              }
+            }}
           >
             {/* 欢迎卡片 */}
             <motion.div
@@ -364,12 +402,25 @@ function App() {
 
         return (
           <motion.div 
-            className="todo-page"
-            initial="initial"
-            animate="in"
-            exit="out"
+            key="todo"
+            className="todo-page page-content"
+            custom={direction}
+            initial="enter"
+            animate="center"
+            exit="exit"
             variants={pageVariants}
             transition={pageTransition}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={(e, { offset, velocity }) => {
+              const swipe = swipePower(offset.x, velocity.x)
+              if (swipe < -swipeConfidenceThreshold) {
+                handleTabChange('profile')
+              } else if (swipe > swipeConfidenceThreshold) {
+                handleTabChange('home')
+              }
+            }}
           >
             {/* 任务统计 */}
             <motion.div 
@@ -518,12 +569,23 @@ function App() {
       case "profile":
         return (
           <motion.div 
-            className="profile-page"
-            initial="initial"
-            animate="in"
-            exit="out"
+            key="profile"
+            className="profile-page page-content"
+            custom={direction}
+            initial="enter"
+            animate="center"
+            exit="exit"
             variants={pageVariants}
             transition={pageTransition}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={(e, { offset, velocity }) => {
+              const swipe = swipePower(offset.x, velocity.x)
+              if (swipe > swipeConfidenceThreshold) {
+                handleTabChange('todo')
+              }
+            }}
           >
             {/* 用户信息卡片 */}
             <motion.div
@@ -668,12 +730,20 @@ function App() {
           backArrow={false}
           className="app-navbar"
         >
-          {tabs.find(tab => tab.key === activeKey)?.title || 'Mobile App'}
+          <motion.span
+            key={activeKey}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.3 }}
+          >
+            {tabs.find(tab => tab.key === activeKey)?.title || 'Mobile App'}
+          </motion.span>
         </NavBar>
       </motion.div>
       
       <div className="app-content">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" custom={direction}>
           {renderContent()}
         </AnimatePresence>
       </div>
@@ -682,10 +752,11 @@ function App() {
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
+        className="app-tabbar-wrapper"
       >
         <TabBar
           activeKey={activeKey}
-          onChange={setActiveKey}
+          onChange={handleTabChange}
           className="app-tabbar"
         >
           {tabs.map(item => (
@@ -693,21 +764,50 @@ function App() {
               key={item.key} 
               icon={
                 <motion.div
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.8 }}
+                  className="tab-icon"
                   animate={{
-                    scale: activeKey === item.key ? 1.1 : 1,
+                    scale: activeKey === item.key ? [1, 1.2, 1.1] : 1,
                     color: activeKey === item.key ? '#5569ff' : '#999'
                   }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ 
+                    scale: {
+                      duration: 0.3,
+                      type: "spring",
+                      stiffness: 400
+                    }
+                  }}
+                  whileTap={{ scale: 0.8 }}
                 >
                   {item.icon}
                 </motion.div>
               } 
-              title={item.title} 
+              title={
+                <motion.span
+                  animate={{
+                    scale: activeKey === item.key ? 1.05 : 1,
+                    fontWeight: activeKey === item.key ? 600 : 400
+                  }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {item.title}
+                </motion.span>
+              } 
             />
           ))}
         </TabBar>
+        
+        {/* Tab指示器动画 */}
+        <motion.div 
+          className="tab-indicator"
+          animate={{
+            x: tabs.find(t => t.key === activeKey)?.index * (100 / tabs.length) + '%'
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 300,
+            damping: 30
+          }}
+        />
       </motion.div>
     </div>
   )

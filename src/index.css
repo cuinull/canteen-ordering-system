@@ -560,12 +560,54 @@ html, body, #root {
 }
 
 /* TabBar动画 */
+.app-tabbar-wrapper {
+  position: relative;
+  background: #fff;
+}
+
 .app-tabbar .adm-tab-bar-item {
   transition: all 0.3s ease;
 }
 
 .app-tabbar .adm-tab-bar-item-active {
   background: linear-gradient(180deg, transparent, rgba(85, 105, 255, 0.1));
+}
+
+/* Tab指示器 */
+.tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 33.33%;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(85, 105, 255, 0.4);
+}
+
+/* 页面内容动画 */
+.page-content {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* 禁用页面滚动时的弹性效果 */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  overscroll-behavior: none;
+}
+
+/* Tab图标动画 */
+.tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
 }
 
 /* 滚动动画触发 */
