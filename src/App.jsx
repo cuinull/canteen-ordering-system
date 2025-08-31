@@ -228,7 +228,6 @@ function App() {
                     transition={{ duration: 0.5 }}
                   >
                     <Avatar 
-                      src=""
                       style={{ 
                         '--size': '60px',
                         backgroundColor: '#f0f3ff',
@@ -600,7 +599,6 @@ function App() {
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <Avatar 
-                      src=""
                       style={{ 
                         '--size': '80px',
                         backgroundColor: '#f0f3ff',
@@ -766,7 +764,7 @@ function App() {
                 <motion.div
                   className="tab-icon"
                   animate={{
-                    scale: activeKey === item.key ? [1, 1.2, 1.1] : 1,
+                    scale: activeKey === item.key ? 1.1 : 1,
                     color: activeKey === item.key ? '#5569ff' : '#999'
                   }}
                   transition={{ 
